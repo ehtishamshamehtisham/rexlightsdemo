@@ -1,0 +1,449 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Rex Lights | Koti, Hyderabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { overflow-x: clip; max-width: 100vw; background: #ffffff; color: #111827; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    h1, h2, h3, .brand-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; letter-spacing: 0.04em; }
+    header { background: rgba(13, 13, 15, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(139, 92, 246, 0.25); box-shadow: 0 4px 20px rgba(0,0,0,0.25); position: sticky; top: 0; z-index: 999; }
+    header a, header button, header span { color: #fbf9f5; }
+    header nav a { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; color: #e4e2de; position: relative; padding: 0.35rem 0.25rem; transition: color 0.25s ease, transform 0.25s ease; }
+    header nav a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: linear-gradient(90deg, #6366f1, #a855f7); transition: width 0.3s ease; }
+    header nav a:hover, header nav a.active-nav { color: #a855f7; transform: translateY(-1px); }
+    header nav a:hover::after, header nav a.active-nav::after { width: 100%; }
+    header input[type="text"] { background: transparent !important; border: none !important; box-shadow: none !important; color: #ffffff !important; }
+    .cat-btn, .brand-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #a1a1aa;
+      background: transparent;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    .cat-btn:hover, .brand-btn:hover { border-color: rgba(233,193,118,0.65); color: #ffffff; }
+    .cat-btn.active, .brand-btn.active { border-color: #c4b5fd; color: #ffffff; background: rgba(139,92,246,0.14); }
+    .prod-img-wrap { border: 1px solid #e4e4e7; background: #ffffff; overflow: hidden; transition: border-color 0.3s ease; }
+    .prod-card:hover .prod-img-wrap { border-color: #a855f7; }
+    .prod-card:hover img { transform: scale(1.04); }
+    .prod-card img { transition: transform 0.6s ease; }
+    .swatch { width: 10px; height: 10px; border-radius: 9999px; border: 1px solid rgba(0,0,0,0.18); display: inline-block; }
+    footer { background-color: #0d0d0f; color: #d4d4d8; border-top: 1px solid rgba(255,255,255,0.1); padding: 3.5rem 1.5rem 2.5rem; width: 100%; }
+    footer > div { max-width: 80rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    footer h4 { color: #ffffff; }
+    footer p, footer li, footer a { color: #a1a1aa; }
+    footer a:hover { color: #a855f7; }
+    .social-main { display: flex; flex-direction: column; gap: 0.5em; align-items: center; }
+    .social-up, .social-down { display: flex; flex-direction: row; gap: 0.5em; }
+    .card1, .card2, .card3, .card4 { width: 72px; height: 72px; outline: none; border: none; background: white; box-shadow: rgba(50,50,93,0.25) 0px 2px 5px -1px, rgba(0,0,0,0.3) 0px 1px 3px -1px; transition: .2s ease-in-out; display: flex; align-items: center; justify-content: center; }
+    .card1 { border-radius: 72px 5px 5px 5px; } .card2 { border-radius: 5px 72px 5px 5px; } .card3 { border-radius: 5px 5px 5px 72px; } .card4 { border-radius: 5px 5px 72px 5px; }
+    .instagram { margin-top: 0.8em; margin-left: 0.8em; fill: #cc39a4; } .twitter { margin-top: 0.8em; margin-left: -0.6em; fill: #03A9F4; } .facebook { margin-top: -0.5em; margin-left: 0.8em; fill: #1877F2; } .youtube { margin-top: -0.5em; margin-left: -0.6em; fill: #FF0000; }
+    .card1:hover { transform: scale(1.1); background-color: #cc39a4; } .card1:hover .instagram { fill: white; }
+    .card2:hover { transform: scale(1.1); background-color: #03A9F4; } .card2:hover .twitter { fill: white; }
+    .card3:hover { transform: scale(1.1); background-color: #1877F2; } .card3:hover .facebook { fill: white; }
+    .card4:hover { transform: scale(1.1); background-color: #FF0000; } .card4:hover .youtube { fill: white; }
+    .social-float-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; transform: scale(0.75); transform-origin: bottom right; }
+    .social-float-wrap p { background: rgba(13,13,15,0.85); padding: 2px 8px; border-radius: 9999px; border: 1px solid rgba(168,85,247,0.35); color: #e9d5ff; margin: 0; font-size: 11px; }
+    @media (max-width: 768px) {
+      .social-float-wrap { transform: scale(0.55); bottom: 12px; right: 12px; }
+      .social-float-wrap p { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 w-full">
+    <div class="flex justify-between items-center w-full px-4 md:px-6 py-3.5 max-w-7xl mx-auto gap-4">
+      <a class="text-2xl font-bold text-white tracking-wider flex items-center gap-2 shrink-0 brand-serif" href="index.html"><img src="logo.png" alt="Rex Lights" style="height: 44px; width: auto; object-fit: contain;" /></a>
+      <nav class="hidden lg:flex items-center gap-5">
+        <a href="index.html">Home</a>
+        <a class="active-nav" href="products.html">Products</a>
+        <a href="brands.html">Our Brands</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <form onsubmit="event.preventDefault(); const q=this.querySelector('input').value.trim(); window.location.href='products.html'+(q?'?q='+encodeURIComponent(q):'');" class="hidden sm:flex items-center bg-white/5 border border-white/15 rounded-lg px-3 py-1.5 focus-within:border-purple-400 transition-colors">
+          <span class="material-symbols-outlined text-zinc-400 text-sm mr-2">search</span>
+          <input type="text" placeholder="Search products, brands..." class="bg-transparent border-none outline-none text-xs text-white placeholder-zinc-400 w-40 md:w-48 focus:ring-0 p-0" />
+        </form>
+        <button id="rex-menu-btn" aria-label="Open Menu" class="lg:hidden p-2 text-white flex items-center justify-center rounded-lg border border-white/15">
+          <span class="material-symbols-outlined" id="rex-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dark Editorial Filter Header -->
+  <section class="w-full bg-[#0d0d0f] text-white pt-14 pb-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="text-5xl md:text-6xl text-white uppercase tracking-wider mb-3">PRODUCTS.</h1>
+      <p class="text-sm md:text-base text-zinc-400 max-w-xl mb-10">
+        Explore every curated crystal chandelier, architectural LED, wall sconce, and bespoke luminaire in our showcase.
+      </p>
+
+      <div class="border-t border-white/15 pt-8 space-y-4">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2.5">
+          <button class="cat-btn active px-4 py-2.5" data-cat="all"><span class="text-zinc-500 mr-1.5">00</span> ALL PRODUCTS</button>
+          <button class="cat-btn px-4 py-2.5" data-cat="chandeliers"><span class="text-zinc-500 mr-1.5">01</span> CHANDELIERS</button>
+          <button class="cat-btn px-4 py-2.5" data-cat="architectural"><span class="text-zinc-500 mr-1.5">02</span> LED LIGHTING</button>
+          <button class="cat-btn px-4 py-2.5" data-cat="sconces"><span class="text-zinc-500 mr-1.5">03</span> WALL SCONCES</button>
+          <button class="cat-btn px-4 py-2.5" data-cat="outdoor"><span class="text-zinc-500 mr-1.5">04</span> OUTDOOR</button>
+          <button class="cat-btn px-4 py-2.5" data-cat="smart"><span class="text-zinc-500 mr-1.5">05</span> SMART HOME</button>
+        </div>
+        <!-- Brand Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button class="brand-btn active px-3.5 py-2" data-brand="all">ALL BRANDS</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="rex">REX ATELIER</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="philips">PHILIPS</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="anchor">ANCHOR</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="goldmedal">GOLDMEDAL</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="gm">GM</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="havells">HAVELLS</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="wipro">WIPRO</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="legrand">LEGRAND</button>
+          <button class="brand-btn px-3.5 py-2" data-brand="schneider">SCHNEIDER</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- White Editorial Product Grid -->
+  <section class="w-full bg-white py-14 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="border-b border-zinc-200 pb-4 mb-10 flex items-center justify-between">
+        <p id="showing-count" class="text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-medium">SHOWING 9 PRODUCTS</p>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        <a href="product%7Bprd%7D.html?id=modern-gold-ring" data-cat="architectural" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4">
+            <img src="modern-gold-ring.jpg" alt="Modern Gold Ring Pendant" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">LED LIGHTING</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Modern Gold Ring Pendant</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Sleek brushed gold circular LED pendant with warm 3000K architectural glow.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#d4af37;"></span><span class="swatch" style="background:#fef3c7;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=triple-orbital-led" data-cat="chandeliers" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4">
+            <img src="triple-orbital-led.jpg" alt="Triple Orbital LED Chandelier" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">CHANDELIERS</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Triple Orbital LED Chandelier</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Three interlocking brushed gold &amp; glowing acrylic rings suspended at sculptural angles.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#d4af37;"></span><span class="swatch" style="background:#ffffff;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=gold-ribbon-led" data-cat="architectural" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4">
+            <img src="gold-ribbon-led.jpg" alt="Gold Ribbon LED Chandelier" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">LED LIGHTING</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Gold Ribbon LED Chandelier</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Sculptural flowing brushed-gold ribbon with integrated warm LED strip for dining tables.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#d4af37;"></span><span class="swatch" style="background:#18181b;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=crystal-tube-cascade" data-cat="chandeliers" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4">
+            <img src="crystal-tube-cascade.jpg" alt="Crystal Tube Cascade Chandelier" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">CHANDELIERS</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Crystal Tube Cascade Chandelier</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Vertically cascading fluted crystal glass tubes with warm gold hardware for double-height foyers.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#e5e7eb;"></span><span class="swatch" style="background:#d4af37;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=multi-globe-brass" data-cat="chandeliers" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4">
+            <img src="multi-globe-brass.jpg" alt="Multi-Globe Brass Pendant" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">CHANDELIERS</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Multi-Globe Brass Pendant</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Cluster of warm frosted opal glass spheres on a sculptural brushed brass chandelier frame.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#b4833e;"></span><span class="swatch" style="background:#fef3c7;"></span></div>
+        </a>
+        <a href="product%7Bprd%7D.html?id=imperial-chandelier" data-cat="chandeliers" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="chandelier.jpg" alt="Imperial Bohemian Chandelier" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">CHANDELIERS</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Imperial Bohemian Chandelier</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Hand-cut 12-tier crystal centerpiece engineered for double-height foyers and grand halls.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#b4833e;"></span><span class="swatch" style="background:#e5e7eb;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=versailles-crystal" data-cat="chandeliers" data-brand="rex" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="royal-crystal.jpg" alt="Versailles 12-Tier Crystal" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">CHANDELIERS</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Versailles 12-Tier Crystal</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Grand banquet-scale crystal chandelier with motorized ceiling winch support.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#d4af37;"></span><span class="swatch" style="background:#18181b;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=aura-linear" data-cat="architectural" data-brand="philips" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="branch-linear.jpg" alt="Aura Linear LED Panel" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">LED LIGHTING</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Aura Linear LED Panel</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Slim recessed round &amp; linear architectural LED delivering glare-free room brightness.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#fef3c7;"></span><span class="swatch" style="background:#ffffff;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=royal-stag-sconce" data-cat="sconces" data-brand="havells" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="stag-sconce.jpg" alt="Royal Brass Palace Sconce" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">WALL SCONCES</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Royal Brass Palace Sconce</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Solid cast-brass wall luminaire finished in antique gold leaf for warm ambiance.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#92400e;"></span><span class="swatch" style="background:#d4af37;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=blush-chandelier" data-cat="sconces" data-brand="wipro" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="pink-chandelier.jpg" alt="Solitaire Alabaster Wall Lamp" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">WALL SCONCES</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Solitaire Alabaster Lamp</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Spanish natural alabaster diffuser paired with brushed champagne brass.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#f5f5f4;"></span><span class="swatch" style="background:#b4833e;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=azure-murano" data-cat="outdoor" data-brand="gm" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="blue-murano.jpg" alt="Deccan Courtyard Lantern" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">OUTDOOR</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Deccan Courtyard Lantern</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Weather-sealed IP65 architectural bronze lantern for villa driveways and gardens.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#27272a;"></span><span class="swatch" style="background:#78350f;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=brass-globe" data-cat="architectural" data-brand="anchor" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="globe-chandelier.jpg" alt="Lumina Magnetic Track Pro" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">LED LIGHTING</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Lumina Magnetic Track Pro</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Sleek recessed magnetic track system with anti-glare spotlights and DALI dimming.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#18181b;"></span><span class="swatch" style="background:#d4d4d8;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=designer-fan" data-cat="smart" data-brand="legrand" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="ceiling-fan.jpg" alt="Legrand Smart Touch Dimmer" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">SMART HOME</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Legrand Smart Touch Dimmer</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Scene-programmable glass touch switchplate with app &amp; voice control.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#18181b;"></span><span class="swatch" style="background:#f4f4f5;"></span></div>
+        </a>
+
+        <a href="product%7Bprd%7D.html?id=schneider-controller" data-cat="smart" data-brand="schneider" class="prod-card flex flex-col group">
+          <div class="prod-img-wrap aspect-[4/4.2] w-full mb-4"><img src="chandelier.jpg" alt="Schneider KNX Scene Controller" class="w-full h-full object-cover" />
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-1">SMART HOME</span>
+          <h3 class="text-2xl text-zinc-900 mb-1.5">Schneider Scene Controller</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed mb-3">Architectural home automation keypad for multi-zone chandelier dimming.</p>
+          <div class="flex items-center gap-1.5"><span class="swatch" style="background:#52525b;"></span><span class="swatch" style="background:#d4af37;"></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <a href="index.html" class="text-2xl text-white flex items-center gap-2 mb-3 brand-serif"><img src="logo.png" alt="Rex Lights" style="height: 44px; width: auto; object-fit: contain;" /></a>
+          <p class="text-xs leading-relaxed">Illuminating Hyderabad's finest homes, villas, and palaces since 1985 from Troop Bazar, Koti.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider mb-3">Atelier</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; Showroom</a></li>
+            <li><a href="product%7Bprd%7D.html?id=imperial-chandelier">Signature Chandelier</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider mb-3">Visit Us</h4>
+          <p class="text-xs leading-relaxed">Troop Bazar, Koti, Hyderabad, Telangana 500001<br/>+91 90522 20536</p>
+        </div>
+      </div>
+      
+    </div>
+  </footer>
+
+  <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top" style="position: fixed; bottom: 24px; left: 24px; z-index: 9999; width: 48px; height: 48px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #ffffff; border: 1px solid rgba(168,85,247,0.45); background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); box-shadow: 0 8px 24px rgba(139,92,246,0.45); cursor: pointer;">
+    <span class="material-symbols-outlined">arrow_upward</span>
+  </button>
+
+  <div class="social-float-wrap">
+    <p>Follow Rex Lights</p>
+    <div class="social-main">
+      <div class="social-up">
+        <a href="https://instagram.com/rex_lights" target="_blank" aria-label="Instagram" class="card1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0,0,256,256" width="26px" height="26px" class="instagram"><g transform="scale(8,8)"><path d="M11.46875,5c-3.55078,0 -6.46875,2.91406 -6.46875,6.46875v9.0625c0,3.55078 2.91406,6.46875 6.46875,6.46875h9.0625c3.55078,0 6.46875,-2.91406 6.46875,-6.46875v-9.0625c0,-3.55078 -2.91406,-6.46875 -6.46875,-6.46875zM11.46875,7h9.0625c2.47266,0 4.46875,1.99609 4.46875,4.46875v9.0625c0,2.47266 -1.99609,4.46875 -4.46875,4.46875h-9.0625c-2.47266,0 -4.46875,-1.99609 -4.46875,-4.46875v-9.0625c0,-2.47266 1.99609,-4.46875 4.46875,-4.46875zM21.90625,9.1875c-0.50391,0 -0.90625,0.40234 -0.90625,0.90625c0,0.50391 0.40234,0.90625 0.90625,0.90625c0.50391,0 0.90625,-0.40234 0.90625,-0.90625c0,-0.50391 -0.40234,-0.90625 -0.90625,-0.90625zM16,10c-3.30078,0 -6,2.69922 -6,6c0,3.30078 2.69922,6 6,6c3.30078,0 6,-2.69922 6,-6c0,-3.30078 -2.69922,-6 -6,-6zM16,12c2.22266,0 4,1.77734 4,4c0,2.22266 -1.77734,4 -4,4c-2.22266,0 -4,-1.77734 -4,-4c0,-2.22266 1.77734,-4 4,-4z"></path></g></svg></a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter" class="card2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="26px" height="26px" class="twitter"><path d="M42,12.429c-1.323,0.586-2.746,0.977-4.247,1.162c1.526-0.906,2.7-2.351,3.251-4.058c-1.428,0.837-3.01,1.452-4.693,1.776C34.967,9.884,33.05,9,30.926,9c-4.08,0-7.387,3.278-7.387,7.32c0,0.572,0.067,1.129,0.193,1.67c-6.138-0.308-11.582-3.226-15.224-7.654c-0.64,1.082-1,2.349-1,3.686c0,2.541,1.301,4.778,3.285,6.096c-1.211-0.037-2.351-0.374-3.349-0.914c0,0.022,0,0.055,0,0.086c0,3.551,2.547,6.508,5.923,7.181c-0.617,0.169-1.269,0.263-1.941,0.263c-0.477,0-0.942-0.054-1.392-0.135c0.94,2.902,3.667,5.023,6.898,5.086c-2.528,1.96-5.712,3.134-9.174,3.134c-0.598,0-1.183-0.034-1.761-0.104C9.268,36.786,13.152,38,17.321,38c13.585,0,21.017-11.156,21.017-20.834c0-0.317-0.01-0.633-0.025-0.945C39.763,15.197,41.013,13.905,42,12.429"></path></svg></a>
+      </div>
+      <div class="social-down">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="card3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26px" height="26px" class="facebook"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+        <a href="https://youtube.com" target="_blank" aria-label="YouTube" class="card4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26px" height="26px" class="youtube"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('rex-menu-btn');
+      const icon = document.getElementById('rex-menu-icon');
+      const drawer = document.createElement('div');
+      drawer.id = 'mobile-nav-drawer';
+      drawer.style.cssText = 'display:none; position:fixed; top:62px; left:0; right:0; z-index:9998; background:rgba(13,13,15,0.98); backdrop-filter:blur(16px); border-bottom:1px solid rgba(139,92,246,0.35); padding:1.25rem 1.5rem; flex-direction:column; gap:0.5rem; box-shadow:0 20px 40px rgba(0,0,0,0.7);';
+      drawer.innerHTML = `
+        <form onsubmit="event.preventDefault(); const q=this.querySelector('input').value.trim(); window.location.href='products.html'+(q?'?q='+encodeURIComponent(q):'');" style="display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:0.5rem 0.75rem; margin-bottom:0.5rem;">
+          <span class="material-symbols-outlined" style="color:#a1a1aa; font-size:18px; margin-right:8px;">search</span>
+          <input type="text" placeholder="Search products, brands..." style="background:transparent; border:none; outline:none; color:#ffffff; font-size:0.875rem; width:100%;" />
+        </form>
+        <a href="index.html" style="color:#fbf9f5; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; font-size:0.95rem;">Home</a>
+        <a href="products.html" style="color:#a855f7; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; font-weight:600; font-size:0.95rem;">Products</a>
+        <a href="brands.html" style="color:#fbf9f5; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; font-size:0.95rem;">Our Brands</a>
+        <a href="gallery.html" style="color:#fbf9f5; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; font-size:0.95rem;">Gallery</a>
+        <a href="aboutus.html" style="color:#fbf9f5; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; font-size:0.95rem;">About Us</a>
+        <a href="contact.html" style="color:#fbf9f5; padding:0.6rem 0; text-decoration:none; font-size:0.95rem;">Contact</a>
+      `;
+      document.body.appendChild(drawer);
+      if (btn) btn.onclick = () => {
+        const open = drawer.style.display === 'flex';
+        drawer.style.display = open ? 'none' : 'flex';
+        if (icon) icon.textContent = open ? 'menu' : 'close';
+      };
+
+      let activeCat = 'all';
+      let activeBrand = 'all';
+      const query = (new URLSearchParams(window.location.search).get('q') || '').toLowerCase();
+      const cards = Array.from(document.querySelectorAll('.prod-card'));
+      const countEl = document.getElementById('showing-count');
+
+      function applyFilters() {
+        let visible = 0;
+        cards.forEach(c => {
+          const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
+          const matchBrand = activeBrand === 'all' || c.dataset.brand === activeBrand;
+          const matchQuery = !query || c.textContent.toLowerCase().includes(query);
+          const show = matchCat && matchBrand && matchQuery;
+          c.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+        countEl.textContent = `SHOWING ${visible} PRODUCT${visible === 1 ? '' : 'S'}`;
+      }
+
+      document.querySelectorAll('.cat-btn').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeCat = b.dataset.cat;
+        applyFilters();
+      });
+
+      document.querySelectorAll('.brand-btn').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.brand-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeBrand = b.dataset.brand;
+        applyFilters();
+      });
+
+      applyFilters();
+
+      if (typeof gsap !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.prod-card').forEach((card, i) => {
+          gsap.from(card, {
+            scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none none' },
+            y: 26, opacity: 0, duration: 0.75, delay: (i % 3) * 0.08, ease: 'power3.out'
+          });
+        });
+      }
+    });
+  </script>
+<script id="rex-live-search">
+  document.addEventListener('DOMContentLoaded', () => {
+    const catalog = [
+      { name: 'Modern Gold Ring Pendant', cat: 'LED Lighting', img: 'modern-gold-ring.jpg', url: 'product%7Bprd%7D.html?id=modern-gold-ring' },
+      { name: 'Triple Orbital LED Chandelier', cat: 'Chandeliers', img: 'triple-orbital-led.jpg', url: 'product%7Bprd%7D.html?id=triple-orbital-led' },
+      { name: 'Gold Ribbon LED Chandelier', cat: 'LED Lighting', img: 'gold-ribbon-led.jpg', url: 'product%7Bprd%7D.html?id=gold-ribbon-led' },
+      { name: 'Crystal Tube Cascade Chandelier', cat: 'Chandeliers', img: 'crystal-tube-cascade.jpg', url: 'product%7Bprd%7D.html?id=crystal-tube-cascade' },
+      { name: 'Multi-Globe Brass Pendant', cat: 'Chandeliers', img: 'multi-globe-brass.jpg', url: 'product%7Bprd%7D.html?id=multi-globe-brass' },
+      { name: 'Imperial Bohemian Chandelier', cat: 'Chandeliers', img: 'chandelier.jpg', url: 'product%7Bprd%7D.html?id=imperial-chandelier' },
+      { name: 'Versailles 12-Tier Crystal', cat: 'Chandeliers', img: 'royal-crystal.jpg', url: 'product%7Bprd%7D.html?id=versailles-crystal' },
+      { name: 'Branch Architectural Linear Light', cat: 'LED Lighting', img: 'branch-linear.jpg', url: 'product%7Bprd%7D.html?id=aura-linear' },
+      { name: 'Royal Gold Stag Sconce', cat: 'Wall Sconces', img: 'stag-sconce.jpg', url: 'product%7Bprd%7D.html?id=royal-stag-sconce' },
+      { name: 'Blush Pleated Chandelier', cat: 'Chandeliers', img: 'pink-chandelier.jpg', url: 'product%7Bprd%7D.html?id=blush-chandelier' },
+      { name: 'Azure Murano Chandelier', cat: 'Chandeliers', img: 'blue-murano.jpg', url: 'product%7Bprd%7D.html?id=azure-murano' },
+      { name: 'Brass Opal Globe Linear', cat: 'Architectural', img: 'globe-chandelier.jpg', url: 'product%7Bprd%7D.html?id=brass-globe' },
+      { name: 'Designer Ceiling Fan', cat: 'Fans & Ventilation', img: 'ceiling-fan.jpg', url: 'product%7Bprd%7D.html?id=designer-fan' },
+      { name: 'Anchor, Goldmedal, GM, Philips, Havells, Wipro, Legrand, Schneider', cat: 'Our Brands', img: 'logo.png', url: 'brands.html' }
+    ];
+
+    document.querySelectorAll('header form').forEach(form => {
+      const input = form.querySelector('input[type="text"]');
+      if (!input) return;
+      form.style.position = 'relative';
+
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam) input.value = qParam;
+
+      const box = document.createElement('div');
+      box.style.cssText = 'display:none; position:absolute; top:calc(100% + 8px); right:0; width:300px; max-height:340px; overflow-y:auto; background:#17171c; border:1px solid rgba(139,92,246,0.4); border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,0.65); z-index:99999; padding:6px;';
+      form.appendChild(box);
+
+      input.addEventListener('input', () => {
+        const val = input.value.trim().toLowerCase();
+        if (!val) { box.style.display = 'none'; return; }
+        const matches = catalog.filter(item =>
+          item.name.toLowerCase().includes(val) || item.cat.toLowerCase().includes(val)
+        );
+        if (!matches.length) {
+          box.innerHTML = `<div style="padding:10px 12px; font-size:12px; color:#a1a1aa;">No matches for "${input.value}"</div>`;
+        } else {
+          box.innerHTML = matches.slice(0, 6).map(m => `
+            <a href="${m.url}" style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none; color:#ffffff;" onmouseover="this.style.background='rgba(139,92,246,0.2)'" onmouseout="this.style.background='transparent'">
+              <img src="${m.img}" alt="${m.name}" style="width:36px; height:36px; border-radius:6px; object-fit:cover; flex-shrink:0;" />
+              <div style="overflow:hidden;">
+                <div style="font-size:12px; font-weight:600; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.name}</div>
+                <div style="font-size:10px; color:#c4b5fd; text-transform:uppercase; letter-spacing:0.08em;">${m.cat}</div>
+              </div>
+            </a>
+          `).join('');
+        }
+        box.style.display = 'block';
+      });
+
+      document.addEventListener('click', e => {
+        if (!form.contains(e.target)) box.style.display = 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
